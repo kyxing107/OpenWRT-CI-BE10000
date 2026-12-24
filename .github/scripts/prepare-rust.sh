@@ -10,6 +10,13 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPORT_DIR="${GITHUB_WORKSPACE:-$PWD}/build-reports"
 mkdir -p "$REPORT_DIR"
 
+# Upstream immortalwrt/packages removed lang/rust ("rust: remove the Rust toolchain").
+# Without the feed package there is nothing to override, so skip the injection.
+if [ ! -f "$RUST_MAKEFILE" ] || [ ! -f "$RUST_FEED/rust-values.mk" ]; then
+	echo "Rust feed package is not present; skip prebuilt Rust toolchain injection."
+	exit 0
+fi
+
 # Ask the feed for its target triple so CI and OpenWrt use the same mapping.
 RUST_TARGET=$(make --no-print-directory -s -f - TOPDIR="$PWD" ci-rust-target <<'MAKE'
 include $(TOPDIR)/rules.mk
