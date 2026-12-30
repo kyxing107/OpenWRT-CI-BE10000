@@ -138,7 +138,11 @@ UPDATE_VERSION() {
 
 #引入私有扩展脚本
 #官方标准版(配置名含 -STD)跳过私有插件源码，不拉取 lucky/adguardhome
-if [[ "${WRT_CONFIG^^}" == *-STD* ]]; then
+#honk+adg 精简版仅拉取 honk 与 AdGuard Home 两套插件
+if [[ "${WRT_CONFIG^^}" == *HONK-ADG* ]]; then
+	echo "Honk+ADG build ($WRT_CONFIG): source PRIVATE-HONK-ADG.sh"
+	source "$GITHUB_WORKSPACE/Scripts/PRIVATE-HONK-ADG.sh"
+elif [[ "${WRT_CONFIG^^}" == *-STD* ]]; then
 	echo "Standard build ($WRT_CONFIG): skip PRIVATE.sh"
 elif [ -f "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh" ]; then
 	source "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh"
